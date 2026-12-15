@@ -4,5 +4,7 @@ services:
     autoconfigure: true
     public: false
 
-  Bu2media\CleanBackend\:
+  Butu\CleanBackend\:
     resource: '../Classes/*'
+    exclude:
+      - '../Classes/*/Domain/*'

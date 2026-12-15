@@ -1,2 +1,5 @@
 # Default theme for users who have not picked one in their user settings.
 setup.fields.theme = clean
+
+# Matches the page types left in the doktype field by the site set.
+options.pageTree.doktypesToShowInNewPageDragArea = 1,3,4,254

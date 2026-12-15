@@ -1,0 +1,9 @@
+name: clean-backend
+type: php
+docroot: ""
+php_version: "8.5"
+webserver_type: nginx-fpm
+xdebug_enabled: false
+composer_version: "2"
+project_tld: localhost
+omit_containers: [db]

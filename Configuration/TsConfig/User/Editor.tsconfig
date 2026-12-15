@@ -2,26 +2,26 @@
 # @import 'EXT:clean_backend/Configuration/TsConfig/User/Editor.tsconfig'
 
 options {
-    enableBookmarks = 0
-    pageTree.showNavTitle = 0
-    alertPopups = 254
+  enableBookmarks = 0
+  pageTree.showNavTitle = 0
+  alertPopups = 254
 
-    contextMenu.table {
-        pages.disableItems = info,qrcode,copyRelease,cutRelease,pagesNewMultiple,mountAsTreeRoot,showInMenus,hideInMenus,clearCache
-        tt_content.disableItems = info,copyRelease,cutRelease,history
-    }
+  contextMenu.table {
+    pages.disableItems = info,qrcode,copyRelease,cutRelease,pagesNewMultiple,mountAsTreeRoot,showInMenus,hideInMenus,clearCache
+    tt_content.disableItems = info,copyRelease,cutRelease,history
+  }
 }
 
 setup.fields {
-    # Fixed for editors: the focus variant hides integrator-only controls.
-    theme = clean-focus
-    theme.disabled = 1
-    startModule.disabled = 1
-    titleLen.disabled = 1
-    edit_docModuleUpload.disabled = 1
-    showHiddenFilesAndFolders.disabled = 1
-    copyLevels.disabled = 1
-    resetConfiguration.disabled = 1
+  # Fixed for editors: the focus variant hides integrator-only controls.
+  theme = clean-focus
+  theme.disabled = 1
+  startModule.disabled = 1
+  titleLen.disabled = 1
+  edit_docModuleUpload.disabled = 1
+  showHiddenFilesAndFolders.disabled = 1
+  copyLevels.disabled = 1
+  resetConfiguration.disabled = 1
 }
 
 # Editors work on pages, so they start in the page module instead of an empty dashboard.
@@ -29,34 +29,34 @@ setup.override.startModule = web_layout
 
 # Page TSconfig overrides via user TSconfig: technical fields editors never need.
 page {
-    TCEFORM {
-        pages {
-            layout.disabled = 1
-            lastUpdated.disabled = 1
-            newUntil.disabled = 1
-            cache_timeout.disabled = 1
-            cache_tags.disabled = 1
-            no_search.disabled = 1
-            php_tree_stop.disabled = 1
-            editlock.disabled = 1
-            module.disabled = 1
-            fe_login_mode.disabled = 1
-            content_from_pid.disabled = 1
-            l18n_cfg.disabled = 1
-            target.disabled = 1
-            tsconfig_includes.disabled = 1
-            backend_layout_next_level.disabled = 1
-        }
-        tt_content {
-            layout.disabled = 1
-            sectionIndex.disabled = 1
-            linkToTop.disabled = 1
-            date.disabled = 1
-            editlock.disabled = 1
-        }
+  TCEFORM {
+    pages {
+      layout.disabled = 1
+      lastUpdated.disabled = 1
+      newUntil.disabled = 1
+      cache_timeout.disabled = 1
+      cache_tags.disabled = 1
+      no_search.disabled = 1
+      php_tree_stop.disabled = 1
+      editlock.disabled = 1
+      module.disabled = 1
+      fe_login_mode.disabled = 1
+      content_from_pid.disabled = 1
+      l18n_cfg.disabled = 1
+      target.disabled = 1
+      tsconfig_includes.disabled = 1
+      backend_layout_next_level.disabled = 1
     }
+    tt_content {
+      layout.disabled = 1
+      sectionIndex.disabled = 1
+      linkToTop.disabled = 1
+      date.disabled = 1
+      editlock.disabled = 1
+    }
+  }
 
-    mod.web_list {
-        hideTables = sys_template,backend_layout,sys_note,sys_category
-    }
+  mod.web_list {
+    hideTables = sys_template,backend_layout,sys_note,sys_category
+  }
 }

@@ -1,11 +1,19 @@
 # Clean Backend
 
-A backend theme for TYPO3 14, built for editors. It makes the backend calmer and easier to scan without removing
-features or rebuilding modules. The extension is almost entirely CSS and fits into any TYPO3 14 project.
+A calm, modern backend theme for TYPO3, built for editors. It makes the backend easier to scan without removing
+features or rebuilding modules. The extension is almost entirely CSS and fits into any TYPO3 project.
 
 The theme changes how the backend looks and how much of it competes for attention at once. Workflows,
 permissions and data structures stay as they are. A user who switches to another theme in the user settings gets
 the standard backend back.
+
+## Screenshots
+
+_Screenshots follow with the first release._
+
+| Page module | Edit form | Login |
+| --- | --- | --- |
+| _(placeholder)_ | _(placeholder)_ | _(placeholder)_ |
 
 ## Two variants
 
@@ -82,22 +90,18 @@ selection and the insertion line stay visible.
 
 ## Installation
 
-The extension is the Composer package `bu2media/clean-backend` with the extension key `clean_backend`. It is not on
-Packagist yet, so add the GitHub repository to the project's `composer.json`:
-
-```json
-"repositories": [
-    { "type": "vcs", "url": "https://github.com/butu/cleanbackend" }
-]
-```
-
-Then require it:
-
 ```bash
-composer require bu2media/clean-backend:dev-main
+composer require butu/clean-backend
+vendor/bin/typo3 extension:setup
+vendor/bin/typo3 cache:flush
 ```
 
-Then clear the cache. The theme is active right away for every user who has not chosen a theme of their own.
+Extension key `clean_backend`. The theme is active right away for every user who has not chosen a theme of their
+own. Successor of `butu/cleanbackend` (`bu2media/clean-backend`).
+
+## Configuration
+
+### Editor preset
 
 There is a ready-made preset for editor groups. It fixes the theme to "Clean (focus)", opens the page module as
 start module, hides technical fields of pages and content elements and shortens the context menu. Add this to the
@@ -107,18 +111,35 @@ TSconfig of the backend group:
 @import 'EXT:clean_backend/Configuration/TsConfig/User/Editor.tsconfig'
 ```
 
-## Colours
+### Site Set
 
-Settings → Extension Configuration → clean_backend offers two colours.
+Add `butu/clean-backend` to the site's dependencies. The set ships page TSconfig that removes page types most
+content sites do not use from the page type field: backend user section (6), mount point (7) and menu separator
+(199). The theme itself and the page tree's "new page" bar (types 1, 3, 4, 254, user TSconfig) work without the
+set because the backend is not bound to a site.
 
-The primary colour paints the top bar and the module menu (default `#202226`). The text on it stays light, so the
-colour has to be dark.
+### Extension configuration
 
-The secondary colour paints buttons, links, focus and selection (default `#1f5dc1`).
+Admin Tools → Settings → Extension Configuration → `clean_backend`:
 
-All shades for hover, active states and tints are derived from these two values. Hex values and colour functions
+| Option | Default | Meaning |
+|---|---|---|
+| `primaryColor` | `#202226` | Top bar and module menu. The text on it stays light, so the colour has to be dark. |
+| `secondaryColor` | `#1f5dc1` | Buttons, links, focus and selection. |
+| `loginLogo` | empty | Logo on the login page, e.g. `EXT:sitepackage/Resources/Public/Images/logo.svg`. |
+| `loginLogoAlt` | empty | Alternative text of the login logo. |
+| `loginFootnote` | empty | Footnote below the login form. |
+
+All shades for hover, active states and tints are derived from the two colours. Hex values and colour functions
 such as `rgb()`, `hsl()` or `oklch()` are accepted; anything else is ignored. The colours apply to the whole
-backend and the login page.
+backend and the login page, so they are the login colour as well.
+
+The login options are copied onto the core options of the same name (`EXTENSIONS/backend/…`) when they are filled.
+Empty values keep whatever the core configuration says.
+
+### Permissions
+
+None needed. The extension adds no modules, tables or fields that need backend permissions.
 
 ## Custom content elements
 
@@ -142,18 +163,33 @@ Without an image, the thumbnail element carries the classes `clean-preview__thum
 contains the icon of the content type. Title and excerpt are cut to one line; the entries in `clean-preview__meta`
 appear next to the type, separated by dots.
 
-## Limitations
+## Compatibility
 
-The extension supports TYPO3 14.3 only. It overrides core styles without replacing templates. If a TYPO3 update
-changes class names or variables, individual styling can fall away; the backend stays usable.
+| Clean Backend | TYPO3 | PHP |
+| --- | --- | --- |
+| main (unreleased) | 14.3 | 8.5 |
 
-## Further documents
+Support for TYPO3 13 LTS is planned.
 
-| Topic | Document |
-| --- | --- |
-| Design rules, colours, sizes | [DESIGN.md](DESIGN.md) |
-| Changes per version | [CHANGELOG.md](CHANGELOG.md) |
+The extension overrides core styles without replacing templates. If a TYPO3 update changes class names or
+variables, individual styling can fall away; the backend stays usable.
+
+## Contributing
+
+Issues and pull requests are welcome on [GitHub](https://github.com/butu/clean-backend). The repository ships a
+DDEV setup for development:
+
+```bash
+ddev start
+ddev composer install
+ddev composer qa      # PHP-CS-Fixer, PHPStan, Rector, Fractor (read-only)
+ddev composer qa:fix  # apply fixes
+ddev composer test    # unit tests
+```
+
+The design rules (colours, sizes, how to add styling) are in [DESIGN.md](DESIGN.md). Notable changes go into
+[CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-GPL-2.0-or-later
+GPL-2.0-or-later, see [LICENSE](LICENSE).

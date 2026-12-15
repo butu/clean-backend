@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Bu2media\CleanBackend\EventListener;
+namespace Butu\CleanBackend\Branding\EventListener;
 
+use Butu\CleanBackend\Branding\Domain\BrandColors;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
+use TYPO3\CMS\Core\Configuration\Exception\ExtensionConfigurationExtensionNotConfiguredException;
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Http\ApplicationType;
 use TYPO3\CMS\Core\Page\Event\BeforeStylesheetsRenderingEvent;
@@ -15,17 +17,8 @@ use TYPO3\CMS\Core\Page\Event\BeforeStylesheetsRenderingEvent;
  * configuration; all other shades are derived from them in CSS.
  */
 #[AsEventListener('clean-backend/brand-colors')]
-final readonly class InjectBrandColors
+final readonly class InjectBrandColorsListener
 {
-    // Hex or a plain colour function only: the value is written into a style
-    // block, so anything that could close the declaration is rejected.
-    private const COLOR_PATTERN = '/^(#[0-9a-f]{3,8}|(rgb|rgba|hsl|hsla|oklch|oklab)\([0-9a-z.%,\s\/+-]+\))$/i';
-
-    private const PROPERTIES = [
-        'primaryColor' => '--clean-primary',
-        'secondaryColor' => '--clean-secondary',
-    ];
-
     public function __construct(
         private ExtensionConfiguration $extensionConfiguration,
     ) {}
@@ -36,13 +29,7 @@ final readonly class InjectBrandColors
             return;
         }
 
-        $declarations = [];
-        foreach (self::PROPERTIES as $option => $property) {
-            $value = trim((string)($this->getConfiguration()[$option] ?? ''));
-            if ($value !== '' && preg_match(self::COLOR_PATTERN, $value) === 1) {
-                $declarations[] = $property . ':' . $value;
-            }
-        }
+        $declarations = BrandColors::declarations($this->getConfiguration());
         if ($declarations === []) {
             return;
         }
@@ -58,11 +45,16 @@ final readonly class InjectBrandColors
         );
     }
 
+    /**
+     * @return array<mixed>
+     */
     private function getConfiguration(): array
     {
         try {
-            return (array)$this->extensionConfiguration->get('clean_backend');
-        } catch (\Throwable) {
+            $configuration = $this->extensionConfiguration->get('clean_backend');
+            return is_array($configuration) ? $configuration : [];
+        } catch (ExtensionConfigurationExtensionNotConfiguredException) {
+            // Not yet synchronised (e.g. right after installation): keep the theme colours.
             return [];
         }
     }

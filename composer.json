@@ -1,21 +1,88 @@
 {
-    "name": "bu2media/clean-backend",
-    "type": "typo3-cms-extension",
-    "description": "Clean, modern backend theme and editor preset for TYPO3 v14",
+    "name": "butu/clean-backend",
+    "description": "Calm, modern TYPO3 backend theme with an editor preset and login branding",
     "license": "GPL-2.0-or-later",
+    "type": "typo3-cms-extension",
+    "keywords": [
+        "typo3",
+        "backend",
+        "theme"
+    ],
+    "support": {
+        "issues": "https://github.com/butu/clean-backend/issues",
+        "source": "https://github.com/butu/clean-backend"
+    },
     "require": {
-        "php": "^8.2",
+        "php": "^8.5",
         "typo3/cms-backend": "^14.3",
         "typo3/cms-core": "^14.3"
     },
+    "require-dev": {
+        "a9f/typo3-fractor": "^1.1",
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.1",
+        "saschaegerer/phpstan-typo3": "^3.1",
+        "ssch/typo3-rector": "^3.18",
+        "typo3/coding-standards": "^0.9",
+        "typo3/testing-framework": "^9.7"
+    },
     "autoload": {
         "psr-4": {
-            "Bu2media\\CleanBackend\\": "Classes/"
+            "Butu\\CleanBackend\\": "Classes/"
         }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Butu\\CleanBackend\\Tests\\": "Tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "a9f/fractor-extension-installer": true,
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        },
+        "audit": {
+            "ignore-abandoned": [
+                "symplify/rule-doc-generator-contracts"
+            ]
+        },
+        "bin-dir": ".Build/bin",
+        "platform": {
+            "php": "8.5.0"
+        },
+        "sort-packages": true,
+        "vendor-dir": ".Build/vendor"
     },
     "extra": {
         "typo3/cms": {
-            "extension-key": "clean_backend"
+            "extension-key": "clean_backend",
+            "web-dir": ".Build/public"
         }
+    },
+    "scripts": {
+        "qa": [
+            "@qa:cs",
+            "@qa:phpstan",
+            "@qa:rector",
+            "@qa:fractor"
+        ],
+        "qa:cs": "php-cs-fixer check --config=Build/.php-cs-fixer.php --diff",
+        "qa:fix": [
+            "rector process --config=Build/rector.php",
+            "fractor process --config=Build/fractor.php",
+            "php-cs-fixer fix --config=Build/.php-cs-fixer.php"
+        ],
+        "qa:fractor": "fractor process --config=Build/fractor.php --dry-run",
+        "qa:phpstan": "phpstan analyse --configuration=Build/phpstan.neon --no-progress",
+        "qa:rector": "rector process --config=Build/rector.php --dry-run",
+        "test": "@test:unit",
+        "test:unit": "phpunit --configuration=Build/phpunit/UnitTests.xml"
+    },
+    "scripts-descriptions": {
+        "qa": "Run all static checks (CS, PHPStan, Rector, Fractor) without changing files.",
+        "qa:fix": "Apply Rector, Fractor and CS fixes.",
+        "test": "Run unit tests."
     }
 }

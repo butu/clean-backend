@@ -1,0 +1,2 @@
+# Page types most content sites do not use: backend user section, mount point, menu separator.
+TCEFORM.pages.doktype.removeItems = 6,7,199
