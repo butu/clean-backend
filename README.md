@@ -167,7 +167,7 @@ appear next to the type, separated by dots.
 
 | Clean Backend | TYPO3 | PHP |
 | --- | --- | --- |
-| main (unreleased) | 14.3 | 8.5 |
+| 0.1 | 14.3 | 8.5 |
 
 Support for TYPO3 13 LTS is planned.
 
@@ -188,7 +188,8 @@ ddev composer test    # unit tests
 ```
 
 The design rules (colours, sizes, how to add styling) are in [DESIGN.md](DESIGN.md). Notable changes go into
-[CHANGELOG.md](CHANGELOG.md).
+[CHANGELOG.md](CHANGELOG.md), the workflow for pull requests in
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

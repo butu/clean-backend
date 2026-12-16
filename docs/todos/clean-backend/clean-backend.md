@@ -61,11 +61,13 @@ Keine Tabellen. Value Objects `BrandColors`, `LoginBranding` bleiben.
 - [ ] **R3 Produktqualität**
   - [ ] README: Vorher/Nachher-Screenshots, Installation, Branding-Einstellungen, Kompatibilitätstabelle, Contributing
   - [ ] Functional-Test für das Branding-Mapping auf die Core-Optionen
-  - [ ] Deutsche Übersetzung vollständig, CHANGELOG für 1.0.0
+  - [ ] Deutsche Übersetzung vollständig
+  - [x] CHANGELOG für 0.1.0 (erste öffentliche Version, SemVer unter 1.0)
 - [ ] **R4 Release-Vorbereitung** (ohne Release)
   - [ ] Tailor-Anforderungen prüfen, GitHub Action für TER-Upload bei Tag
   - [ ] Extension-Key `clean_backend` im TER registrieren (macht Benjamin)
-  - [ ] Packagist-Eintrag vorbereiten (macht Benjamin)
+  - [x] Packagist-Vorbereitung 0.1.0 (v14-only, v13 bleibt späteres Gate): `homepage` und `support` in `composer.json`, `CONTRIBUTING.md`, PR-Vorlage, Kompatibilitätstabelle auf 0.1
+  - [ ] Packagist-Eintrag anlegen und Tag `0.1.0` pushen (macht Benjamin)
 
 ## 8. Risiken + Gegenmaßnahmen
 

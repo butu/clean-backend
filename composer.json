@@ -8,6 +8,7 @@
         "backend",
         "theme"
     ],
+    "homepage": "https://github.com/butu/clean-backend",
     "support": {
         "issues": "https://github.com/butu/clean-backend/issues",
         "source": "https://github.com/butu/clean-backend"
